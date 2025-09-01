@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳皓修 - 個人網站</title>
+    <!-- 使用CDN引入字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 使用CDN引入Font Awesome圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 全局樣式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            25% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+            50% { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+            75% { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+            100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        }
+
+        /* 頂部導航欄 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* 英雄區 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both, float 6s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 照片輪播區 */
+        .gallery-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .gallery-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), transparent);
+            pointer-events: none;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #333;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .carousel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-inner {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .carousel-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #333;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-controls:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: #667eea;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #667eea;
+            transform: scale(1.2);
+        }
+
+        .indicator.active::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .indicator:hover {
+            transform: scale(1.1);
+            background: #667eea;
+        }
+
+        /* 作品分類導航 */
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-tab {
+            background: none;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .gallery-tab.active,
+        .gallery-tab:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .gallery-tab.active::before,
+        .gallery-tab:hover::before {
+            left: 0;
+        }
+
+        /* 作品分類 */
+        .gallery-category {
+            display: none;
+        }
+
+        .gallery-category.active {
+            display: block;
+        }
+
+        .category-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        /* 照片說明 */
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 15%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .photo-caption p {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 400;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        /* 關於我區域 */
+        .about-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 5rem 2rem;
+            color: white;
+            position: relative;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 聯繫區域 */
+        .contact-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .contact-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, rgba(255,255,255,0.8), transparent);
+            pointer-events: none;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 0;
+        }
+
+        /* 頁腳 */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.15);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 社交媒體品牌顏色 */
+        .social-link.wechat:hover {
+            color: #07C160;
+        }
+
+        .social-link.douyin:hover {
+            color: #000000;
+        }
+
+        .social-link.kuaishou:hover {
+            color: #FF6600;
+        }
+
+        .social-link.bilibili:hover {
+            color: #FB7299;
+        }
+
+        .social-link.xiaohongshu:hover {
+            color: #FF2442;
+        }
+
+        .footer p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* AI聊天助手 */
+        .chat-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        .chat-toggle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.15);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .chat-toggle:hover::before {
+            opacity: 1;
+        }
+
+        .chat-toggle i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 90px;
+            right: 0;
+            width: 380px;
+            height: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .chat-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.ai {
+            background: #f1f3f4;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .chat-send {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .chat-send:hover {
+            background: #5a6fd8;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #f1f3f4;
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-dots {
+            display: inline-block;
+        }
+
+        .typing-dots::after {
+            content: '...';
+            animation: typing 1.5s infinite;
+        }
+
+        @keyframes typing {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* 響應式設計 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .carousel-inner {
+                height: 300px;
+            }
+
+            .hero-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .chat-window {
+                width: 300px;
+                height: 450px;
+                right: -10px;
+            }
+
+            .chat-assistant {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .chat-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 頂部導航欄 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">陳皓修</a>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#about">關於</a></li>
+                <li><a href="#gallery">作品集</a></li>
+                <li><a href="#contact">聯繫</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄區 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>你好，我是陳皓修</h1>
+                <p>攝影師 & 設計師<br>用鏡頭記錄美好瞬間，用設計創造視覺藝術</p>
+            </div>
+            <div class="hero-image">
+                <img src="陈皓修.jpg" alt="陳皓修">
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集區域 -->
+    <section id="gallery" class="gallery-section">
+        <div class="gallery-container">
+            <h2 class="section-title">我的作品</h2>
+            
+            <!-- 作品分類導航 -->
+            <div class="gallery-nav">
+                <button class="gallery-tab active" data-category="humanity">人文</button>
+                <button class="gallery-tab" data-category="portrait">人像</button>
+                <button class="gallery-tab" data-category="landscape">風景</button>
+            </div>
+            
+            <!-- 人文作品 -->
+            <div class="gallery-category active" id="humanity">
+                <h3 class="category-title">人文攝影</h3>
+                <div class="carousel">
+                    <div class="carousel-inner">
+                                                 <div class="carousel-item active">
+                             <img src="作品集/人文/_MG_4286-1.jpg" alt="人文攝影作品1">
+                             <div class="photo-caption">
+                                 <p>人文攝影作品 - 街頭瞬間</p>
+                             </div>
+                         </div>
+                         <div class="carousel-item">
+                             <img src="作品集/人文/_MG_1786.jpg" alt="人文攝影作品2">
+                             <div class="photo-caption">
+                                 <p>人文攝影作品 - 生活片段</p>
+                             </div>
+                         </div>
+                         <div class="carousel-item">
+                             <img src="作品集/人文/_MG_2269.JPG" alt="人文攝影作品3">
+                             <div class="photo-caption">
+                                 <p>人文攝影作品 - 城市故事</p>
+                             </div>
+                         </div>
+                    </div>
+                    <button class="carousel-controls carousel-prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-controls carousel-next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+            
+            <!-- 人像作品 -->
+            <div class="gallery-category" id="portrait">
+                <h3 class="category-title">人像攝影</h3>
+                <div class="carousel">
+                    <div class="carousel-inner">
+                                                 <div class="carousel-item active">
+                             <img src="作品集/人像/_MG_1915.jpg" alt="專業人像攝影">
+                             <div class="photo-caption">
+                                 <p>專業人像攝影作品</p>
+                             </div>
+                         </div>
+                    </div>
+                    <button class="carousel-controls carousel-prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-controls carousel-next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                </div>
+            </div>
+            
+            <!-- 風景作品 -->
+            <div class="gallery-category" id="landscape">
+                <h3 class="category-title">風景攝影</h3>
+                <div class="carousel">
+                    <div class="carousel-inner">
+                                                 <div class="carousel-item active">
+                             <img src="作品集/风景/大坝瀑布.jpg" alt="大壩瀑布風景">
+                             <div class="photo-caption">
+                                 <p>大壩瀑布 - 自然壯觀</p>
+                             </div>
+                         </div>
+                         <div class="carousel-item">
+                             <img src="作品集/风景/红色虹桥.jpg" alt="紅色虹橋風景">
+                             <div class="photo-caption">
+                                 <p>紅色虹橋 - 城市地標</p>
+                             </div>
+                         </div>
+                         <div class="carousel-item">
+                             <img src="作品集/风景/红桥碧道.jpg" alt="紅橋碧道風景">
+                             <div class="photo-caption">
+                                 <p>紅橋碧道 - 城市風光</p>
+                             </div>
+                         </div>
+                    </div>
+                    <button class="carousel-controls carousel-prev">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-controls carousel-next">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我區域 -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>關於我</h2>
+                <p>我是一名熱愛攝影和設計的創作者，專注於捕捉生活中的美好瞬間。從自然風光到人文情懷，每一張照片都承載著獨特的故事和情感。</p>
+                <p>在設計領域，我追求簡約而不簡單的美學理念，相信好的設計能夠傳達情感，連接人心。</p>
+                <div class="skills">
+                    <span class="skill-tag">攝影</span>
+                    <span class="skill-tag">平面設計</span>
+                    <span class="skill-tag">UI/UX設計</span>
+                    <span class="skill-tag">後期處理</span>
+                    <span class="skill-tag">品牌設計</span>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=500&h=400&fit=crop" alt="工作環境" style="width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯繫區域 -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-title">聯繫我</h2>
+            <p>有合作意向或想了解更多？歡迎與我聯繫！</p>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">郵箱</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">訊息</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">發送訊息</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" title="微信" class="social-link wechat">
+                <i class="fab fa-weixin"></i>
+            </a>
+            <a href="#" title="抖音" class="social-link douyin">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="#" title="快手" class="social-link kuaishou">
+                <i class="fas fa-video"></i>
+            </a>
+            <a href="#" title="哔哩哔哩" class="social-link bilibili">
+                <i class="fab fa-youtube"></i>
+            </a>
+            <a href="#" title="小红书" class="social-link xiaohongshu">
+                <i class="fas fa-heart"></i>
+            </a>
+        </div>
+        <p>&copy; 2024 陳皓修. 保留所有權利.</p>
+    </footer>
+
+    <!-- AI聊天助手 -->
+    <div class="chat-assistant">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>AI助手</h3>
+                <button class="chat-close" id="chatClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    你好！我是陳皓修的AI助手，很高興為您服務！有什麼想了解的嗎？
+                </div>
+                <div class="message ai" id="apiKeyNotice" style="background: #fff3cd; color: #856404; border: 1px solid #ffeaa7;">
+                    <strong>配置提示：</strong>要使用完整的AI功能，請在代碼中將 'YOUR_API_KEY' 替換為您的智譜AI API Key。
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <span class="typing-dots">AI正在輸入</span>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="輸入您的問題...">
+                <button class="chat-send" id="chatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        <button class="chat-toggle" id="chatToggle">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <script>
+        // 照片輪播功能
+        class Carousel {
+            constructor(container) {
+                this.container = container;
+                this.currentSlide = 0;
+                this.slides = container.querySelectorAll('.carousel-item');
+                this.indicators = container.querySelectorAll('.indicator');
+                this.totalSlides = this.slides.length;
+                this.autoPlayInterval = null;
+                this.autoPlayDelay = 4000;
+                
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.startAutoPlay();
+            }
+            
+            bindEvents() {
+                // 指示器點擊
+                this.indicators.forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => {
+                        this.goToSlide(index);
+                        this.restartAutoPlay();
+                    });
+                });
+                
+                // 箭頭按鈕
+                const prevBtn = this.container.querySelector('.carousel-prev');
+                const nextBtn = this.container.querySelector('.carousel-next');
+                
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', () => {
+                        this.prevSlide();
+                        this.restartAutoPlay();
+                    });
+                }
+                
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', () => {
+                        this.nextSlide();
+                        this.restartAutoPlay();
+                    });
+                }
+                
+                // 滑鼠懸停暫停
+                this.container.addEventListener('mouseenter', () => this.stopAutoPlay());
+                this.container.addEventListener('mouseleave', () => this.startAutoPlay());
+            }
+            
+            goToSlide(index) {
+                this.slides[this.currentSlide].classList.remove('active');
+                this.indicators[this.currentSlide].classList.remove('active');
+                
+                this.currentSlide = index;
+                this.slides[this.currentSlide].classList.add('active');
+                this.indicators[this.currentSlide].classList.add('active');
+            }
+            
+            nextSlide() {
+                const nextIndex = (this.currentSlide + 1) % this.totalSlides;
+                this.goToSlide(nextIndex);
+            }
+            
+            prevSlide() {
+                const prevIndex = (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
+                this.goToSlide(prevIndex);
+            }
+            
+            startAutoPlay() {
+                this.autoPlayInterval = setInterval(() => {
+                    this.nextSlide();
+                }, this.autoPlayDelay);
+            }
+            
+            stopAutoPlay() {
+                if (this.autoPlayInterval) {
+                    clearInterval(this.autoPlayInterval);
+                    this.autoPlayInterval = null;
+                }
+            }
+            
+            restartAutoPlay() {
+                this.stopAutoPlay();
+                this.startAutoPlay();
+            }
+        }
+
+        // 作品分類管理
+        class GalleryManager {
+            constructor() {
+                this.currentCategory = 'humanity';
+                this.carousels = new Map();
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.initCarousels();
+            }
+            
+            bindEvents() {
+                // 分類標籤點擊
+                document.querySelectorAll('.gallery-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const category = e.target.getAttribute('data-category');
+                        this.switchCategory(category);
+                    });
+                });
+            }
+            
+            initCarousels() {
+                // 為每個分類初始化輪播
+                document.querySelectorAll('.gallery-category').forEach(category => {
+                    const carousel = category.querySelector('.carousel');
+                    if (carousel) {
+                        const categoryId = category.id;
+                        this.carousels.set(categoryId, new Carousel(carousel));
+                    }
+                });
+            }
+            
+            switchCategory(category) {
+                // 更新標籤狀態
+                document.querySelectorAll('.gallery-tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector(`[data-category="${category}"]`).classList.add('active');
+                
+                // 更新分類顯示
+                document.querySelectorAll('.gallery-category').forEach(cat => {
+                    cat.classList.remove('active');
+                });
+                document.getElementById(category).classList.add('active');
+                
+                this.currentCategory = category;
+            }
+        }
+        
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // 表單提交
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('感謝您的訊息！我會盡快回覆您。');
+            this.reset();
+        });
+        
+        // AI聊天助手
+        class ChatAssistant {
+            constructor() {
+                this.chatWindow = document.getElementById('chatWindow');
+                this.chatToggle = document.getElementById('chatToggle');
+                this.chatClose = document.getElementById('chatClose');
+                this.chatMessages = document.getElementById('chatMessages');
+                this.chatInput = document.getElementById('chatInput');
+                this.chatSend = document.getElementById('chatSend');
+                this.typingIndicator = document.getElementById('typingIndicator');
+                this.isOpen = false;
+                
+                // API配置
+                this.apiKey = '72bfa152af48411184ed864bb12c8d34.nbX4cUrXB705EdAa'; // 智譜AI API Key
+                this.apiUrl = 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
+                this.model = 'glm-4.5';
+                this.conversationHistory = [
+                    {
+                        role: 'system',
+                        content: '你是陳皓修的AI助手，專門為訪客介紹陳皓修的攝影作品和設計理念。請用友好、專業的語氣回答問題，重點介紹人文攝影、人像攝影和風景攝影三大類別的作品。'
+                    }
+                ];
+                
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.checkApiKeyStatus();
+            }
+            
+            checkApiKeyStatus() {
+                // 如果API Key已設置，隱藏配置提示
+                if (this.apiKey !== 'YOUR_API_KEY') {
+                    const apiKeyNotice = document.getElementById('apiKeyNotice');
+                    if (apiKeyNotice) {
+                        apiKeyNotice.style.display = 'none';
+                    }
+                }
+            }
+            
+            bindEvents() {
+                // 切換聊天窗口
+                this.chatToggle.addEventListener('click', () => {
+                    this.toggleChat();
+                });
+                
+                // 關閉聊天窗口
+                this.chatClose.addEventListener('click', () => {
+                    this.closeChat();
+                });
+                
+                // 發送消息
+                this.chatSend.addEventListener('click', () => {
+                    this.sendMessage();
+                });
+                
+                // 按Enter發送
+                this.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+            }
+            
+            toggleChat() {
+                this.isOpen = !this.isOpen;
+                if (this.isOpen) {
+                    this.chatWindow.classList.add('active');
+                    this.chatInput.focus();
+                } else {
+                    this.chatWindow.classList.remove('active');
+                }
+            }
+            
+            closeChat() {
+                this.isOpen = false;
+                this.chatWindow.classList.remove('active');
+            }
+            
+            async sendMessage() {
+                const message = this.chatInput.value.trim();
+                if (!message) return;
+                
+                // 添加用戶消息
+                this.addMessage(message, 'user');
+                this.chatInput.value = '';
+                
+                // 添加到對話歷史
+                this.conversationHistory.push({
+                    role: 'user',
+                    content: message
+                });
+                
+                // 顯示正在輸入
+                this.showTyping();
+                
+                try {
+                    // 調用AI API
+                    const aiResponse = await this.callZhipuAPI();
+                    this.hideTyping();
+                    this.addMessage(aiResponse, 'ai');
+                    
+                    // 添加到對話歷史
+                    this.conversationHistory.push({
+                        role: 'assistant',
+                        content: aiResponse
+                    });
+                } catch (error) {
+                    this.hideTyping();
+                    console.error('API調用失敗:', error);
+                    
+                    // 使用備用回復
+                    const fallbackResponse = this.generateFallbackResponse(message);
+                    this.addMessage(fallbackResponse, 'ai');
+                    
+                    // 添加到對話歷史
+                    this.conversationHistory.push({
+                        role: 'assistant',
+                        content: fallbackResponse
+                    });
+                }
+            }
+            
+            addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                messageDiv.textContent = text;
+                this.chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+            }
+            
+            showTyping() {
+                this.typingIndicator.classList.add('active');
+                this.scrollToBottom();
+            }
+            
+            hideTyping() {
+                this.typingIndicator.classList.remove('active');
+            }
+            
+            scrollToBottom() {
+                this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+            }
+            
+            async callZhipuAPI() {
+                // 檢查API Key是否已設置
+                if (this.apiKey === 'YOUR_API_KEY') {
+                    throw new Error('請先設置您的API Key');
+                }
+                
+                const requestData = {
+                    model: this.model,
+                    messages: this.conversationHistory,
+                    temperature: 0.7,
+                    max_tokens: 1000
+                };
+                
+                const response = await fetch(this.apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${this.apiKey}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API請求失敗: ${response.status} ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.choices && data.choices.length > 0) {
+                    return data.choices[0].message.content;
+                } else {
+                    throw new Error('API返回格式錯誤');
+                }
+            }
+            
+            // 備用回復方法（當API不可用時）
+            generateFallbackResponse(userMessage) {
+                const responses = {
+                    // 關於陳皓修
+                    '你好': '你好！很高興認識你！我是陳皓修的AI助手，有什麼想了解的嗎？',
+                    '陳皓修': '陳皓修是一位專業的攝影師和設計師，專注於人文、人像和風景攝影。',
+                    '攝影': '陳皓修擅長人文攝影、人像攝影和風景攝影三大類別，每張作品都承載著獨特的故事和情感。',
+                    '作品': '您可以在作品集區域查看陳皓修的攝影作品，分為人文、人像和風景三個分類。',
+                    '聯繫': '您可以通過聯繫表單或社交媒體與陳皓修取得聯繫，他很樂意與您交流攝影和設計相關的話題。',
+                    
+                    // 關於網站
+                    '網站': '這是陳皓修的個人網站，展示了他的攝影作品和設計能力。',
+                    '功能': '網站包含個人介紹、作品展示、聯繫方式等功能，還有我這個AI助手為您服務！',
+                    
+                    // 攝影相關
+                    '人文攝影': '人文攝影是陳皓修的重要創作領域，他善於捕捉街頭生活的真實瞬間和社區鄰里的溫暖互動。',
+                    '人像攝影': '陳皓修的人像攝影作品注重自然光線的運用，能夠展現人物的優雅和個性。',
+                    '風景攝影': '從海邊的寧靜到山巒的壯麗，陳皓修的風景攝影展現了大自然的美麗和神秘。',
+                    
+                    // 默認回復
+                    'default': '感謝您的問題！我是陳皓修的AI助手，可以為您介紹他的攝影作品、設計理念，或者回答關於網站的問題。您想了解什麼呢？'
+                };
+                
+                // 簡單的關鍵詞匹配
+                const lowerMessage = userMessage.toLowerCase();
+                
+                for (const [keyword, response] of Object.entries(responses)) {
+                    if (lowerMessage.includes(keyword)) {
+                        return response;
+                    }
+                }
+                
+                return responses.default;
+            }
+        }
+
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            new GalleryManager();
+            new ChatAssistant();
+            
+            // 頁面載入動畫
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.8s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
